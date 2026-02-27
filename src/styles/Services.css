@@ -1,0 +1,52 @@
+/* ── Services ──────────────────────────────────────────
+   Section transparent, list panel = dark glass card
+──────────────────────────────────────────────────────── */
+.services-section { background: transparent; }
+
+.services-list {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+  background: rgba(19,19,24,0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.service-row {
+  border-bottom: 1px solid var(--border); cursor: pointer;
+  transition: background 0.2s ease;
+}
+.service-row:last-child { border-bottom: none; }
+.service-row:hover { background: rgba(255,255,255,0.03); }
+.service-row.open  { background: rgba(124,140,255,0.06); }
+
+.service-row-header { display: flex; align-items: center; gap: 16px; padding: 20px 24px; flex-wrap: wrap; }
+
+.service-num { font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 1px; min-width: 24px; }
+
+.service-row-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm); color: var(--text-secondary); flex-shrink: 0; transition: all 0.2s ease;
+}
+.service-row.open .service-row-icon { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.service-row-title { font-size: 16px; font-weight: 600; color: var(--text-primary); flex: 1; min-width: 140px; }
+
+.service-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.service-tag {
+  font-size: 11px; font-weight: 600; color: var(--text-muted);
+  background: rgba(255,255,255,0.04);
+  padding: 4px 10px; border-radius: 100px;
+  border: 1px solid var(--border); letter-spacing: 0.3px;
+}
+
+.service-chevron { display: flex; color: var(--text-muted); transition: transform 0.25s ease; flex-shrink: 0; }
+.service-row.open .service-chevron { transform: rotate(180deg); color: var(--accent); }
+
+.service-row-body { padding: 0 24px 20px 84px; animation: fadeUp 0.3s ease forwards; }
+.service-row-body p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+@media (max-width: 600px) { .service-tags { display: none; } .service-row-body { padding: 0 16px 16px; } }
